@@ -47,11 +47,11 @@ h1{font-size:clamp(3rem,8vw,7rem);line-height:.95;margin:0 0 22px;letter-spacing
 <h2>Be honest… 👀</h2><p class="sub">Your choice may have consequences. Probably.</p>
 <div class="cards">
 <button class="choice-card" data-kind="like">
-<div class="card-image"><img src="assets/image1.jpg" alt="Do you like me"><div class="image-shine"></div></div>
+<div class="card-image"><img src="image1.jpg" alt="Do you like me"><div class="image-shine"></div></div>
 <div class="card-copy"><strong>Do you like me ❤️</strong><span>Click if you're brave</span></div>
 </button>
 <button class="choice-card hate" data-kind="hate">
-<div class="card-image"><img src="assets/image2.jpg" alt="I hate you"><div class="image-shine"></div></div>
+<div class="card-image"><img src="image2.jpg" alt="I hate you"><div class="image-shine"></div></div>
 <div class="card-copy"><strong>I hate you 😈</strong><span>Choose chaos</span></div>
 </button>
 </div></div>
@@ -64,7 +64,7 @@ h1{font-size:clamp(3rem,8vw,7rem);line-height:.95;margin:0 0 22px;letter-spacing
 
 <section id="finish" class="screen">
 <div class="finish-card"><div class="confetti">🎉</div><div class="eyebrow">PRANK COMPLETE</div>
-<h2>HAHA, GOT YOU! 😂</h2><p id="message"></p><button id="again" class="primary-btn">AGAIN ↻</button></div>
+<h2>ehehehehe </h2><p id="message"></p><button id="again" class="primary-btn">AGAIN ↻</button></div>
 </section>
 </main>
 <script>
@@ -75,7 +75,7 @@ function show(name){Object.values(screens).forEach(x=>x.classList.remove("active
 document.getElementById("enterBtn").onclick=()=>show("choices");
 document.querySelectorAll(".choice-card").forEach(card=>card.onclick=async()=>{
  kind=card.dataset.kind; const like=kind==="like";
- player.pause(); player.src=like?"assets/video1.mp4":"assets/video2.mp4"; player.load(); player.volume=1;
+ player.pause(); player.src=like?"video1.mp4":"assets/video2.mp4"; player.load(); player.volume=1;
  caption.textContent=like?"I'm so happy eehheheh 😭❤️":"🥀🥀"; fallback.classList.remove("show"); show("video");
  try{await player.play()}catch(e){}
 });
