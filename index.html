@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Just One Question 👀</title>
+<style>
+:root{--bg:#0b0b12;--text:#fff;--muted:#aaa9b9;--pink:#ff4f9a;--purple:#8b5cf6}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+body{overflow-x:hidden}button{font:inherit}.screen{min-height:100vh;display:none;place-items:center;position:relative;overflow:hidden;padding:24px}.screen.active{display:grid;animation:in .45s ease both}
+.hero,.choice-wrap,.finish-card{position:relative;z-index:2}.hero{text-align:center;max-width:850px}
+.eyebrow,.section-kicker{letter-spacing:.18em;font-size:.75rem;font-weight:800;color:#bbb7ff;margin-bottom:18px}
+h1{font-size:clamp(3rem,8vw,7rem);line-height:.95;margin:0 0 22px;letter-spacing:-.06em}h1 span{background:linear-gradient(90deg,var(--pink),#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p,.sub{color:var(--muted);font-size:clamp(1rem,2vw,1.2rem);margin:0 auto 32px}
+.primary-btn,.secondary-btn{border:0;border-radius:999px;padding:16px 28px;cursor:pointer;font-weight:900;color:#111;background:#fff;box-shadow:0 14px 40px #fff2;transition:.2s}
+.primary-btn{min-width:180px}.primary-btn:hover,.secondary-btn:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 18px 50px #fff3}.primary-btn:active,.secondary-btn:active{transform:scale(.97)}
+.blob{position:absolute;width:42vw;height:42vw;max-width:600px;max-height:600px;border-radius:50%;filter:blur(80px);opacity:.25}.blob-a{background:var(--pink);top:-20%;left:-12%}.blob-b{background:var(--purple);bottom:-25%;right:-12%}
+.choice-wrap{width:min(1100px,100%);text-align:center}.choice-wrap h2{font-size:clamp(2.3rem,5vw,4.8rem);margin:0;letter-spacing:-.05em}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:38px}
+.choice-card{padding:0;border:1px solid #fff2;background:#ffffff0d;color:#fff;border-radius:30px;overflow:hidden;cursor:pointer;text-align:left;transition:.3s;backdrop-filter:blur(16px)}
+.choice-card:hover{transform:translateY(-9px) rotate(-.4deg);border-color:#fff5;box-shadow:0 25px 70px #0006}.choice-card.hate:hover{transform:translateY(-9px) rotate(.4deg)}
+.card-image{position:relative;aspect-ratio:16/10;overflow:hidden;background:#181823}.card-image img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}.choice-card:hover img{transform:scale(1.06)}
+.image-shine{position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,#fff3 50%,transparent 70%);transform:translateX(-120%);transition:.7s}.choice-card:hover .image-shine{transform:translateX(120%)}
+.card-copy{padding:20px 23px 23px}.card-copy strong{display:block;font-size:clamp(1.2rem,2.4vw,1.65rem)}.card-copy span{display:block;margin-top:6px;color:var(--muted);font-size:.95rem}
+.video-screen{background:#000;padding:14px}.video-shell{width:min(1400px,100%);position:relative}
+#prankVideo{width:100%;max-height:calc(100vh - 95px);display:block;border-radius:16px;background:#000}
+.video-caption{text-align:center;padding:12px 8px 2px;font-size:clamp(1rem,2vw,1.25rem);font-weight:800}
+.video-fallback{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:30px;background:#111;border-radius:16px}.video-fallback.show{display:grid}.video-fallback h3{font-size:1.6rem}.video-fallback p{color:#aaa}
+.finish-card{text-align:center;max-width:650px;padding:55px 30px;border-radius:34px;background:#ffffff0f;border:1px solid #fff2;box-shadow:0 30px 100px #0005}.confetti{font-size:4rem;animation:bounce 1s ease infinite alternate}
+.finish-card h2{font-size:clamp(2.4rem,7vw,5rem);line-height:.95;letter-spacing:-.05em;margin:10px 0 18px}.finish-card p{color:var(--muted);margin:0 0 30px;font-size:1.1rem}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes bounce{to{transform:translateY(-10px) rotate(5deg)}}
+@media(max-width:720px){.screen{padding:18px}.cards{grid-template-columns:1fr;gap:16px;margin-top:28px}.choice-card{border-radius:22px}.card-image{aspect-ratio:16/9}.card-copy{padding:16px 18px 18px}#prankVideo{max-height:calc(100vh - 85px)}}
+</style>
+</head>
+<body>
+<main>
+<section id="enter" class="screen active">
+<div class="blob blob-a"></div><div class="blob blob-b"></div>
+<div class="hero"><div class="eyebrow">⚠️ VERY SERIOUS WEBSITE ⚠️</div>
+<h1>Ready for one<br><span>important</span> question?</h1>
+<p>There is absolutely nothing suspicious going on here. 😇</p>
+<button id="enterBtn" class="primary-btn">ENTER →</button></div>
+</section>
+
+<section id="choices" class="screen">
+<div class="choice-wrap"><div class="section-kicker">CHOOSE WISELY</div>
+<h2>Be honest… 👀</h2><p class="sub">Your choice may have consequences. Probably.</p>
+<div class="cards">
+<button class="choice-card" data-kind="like">
+<div class="card-image"><img src="assets/image1.jpg" alt="Do you like me"><div class="image-shine"></div></div>
+<div class="card-copy"><strong>Do you like me ❤️</strong><span>Click if you're brave</span></div>
+</button>
+<button class="choice-card hate" data-kind="hate">
+<div class="card-image"><img src="assets/image2.jpg" alt="I hate you"><div class="image-shine"></div></div>
+<div class="card-copy"><strong>I hate you 😈</strong><span>Choose chaos</span></div>
+</button>
+</div></div>
+</section>
+
+<section id="video" class="screen video-screen">
+<div class="video-shell"><video id="player" controls playsinline preload="metadata"></video><div id="caption" class="video-caption"></div>
+<div id="fallback" class="video-fallback"><div><h3>Video file not found</h3><p>Make sure the assets folder was uploaded with this website.</p><button id="back" class="secondary-btn">← Back</button></div></div></div>
+</section>
+
+<section id="finish" class="screen">
+<div class="finish-card"><div class="confetti">🎉</div><div class="eyebrow">PRANK COMPLETE</div>
+<h2>HAHA, GOT YOU! 😂</h2><p id="message"></p><button id="again" class="primary-btn">AGAIN ↻</button></div>
+</section>
+</main>
+<script>
+const screens={enter:document.getElementById("enter"),choices:document.getElementById("choices"),video:document.getElementById("video"),finish:document.getElementById("finish")};
+const player=document.getElementById("player"),caption=document.getElementById("caption"),fallback=document.getElementById("fallback");
+let kind="";
+function show(name){Object.values(screens).forEach(x=>x.classList.remove("active"));screens[name].classList.add("active")}
+document.getElementById("enterBtn").onclick=()=>show("choices");
+document.querySelectorAll(".choice-card").forEach(card=>card.onclick=async()=>{
+ kind=card.dataset.kind; const like=kind==="like";
+ player.pause(); player.src=like?"assets/video1.mp4":"assets/video2.mp4"; player.load(); player.volume=1;
+ caption.textContent=like?"I'm so happy eehheheh 😭❤️":"🥀🥀"; fallback.classList.remove("show"); show("video");
+ try{await player.play()}catch(e){}
+});
+player.onerror=()=>fallback.classList.add("show");
+player.onended=()=>{document.getElementById("message").textContent=kind==="like"?"So you DO like me… interesting. 👀❤️":"You chose violence. Respect. 😈😂";show("finish")};
+document.getElementById("again").onclick=()=>{player.pause();player.removeAttribute("src");player.load();show("choices")};
+document.getElementById("back").onclick=()=>{player.pause();show("choices")};
+</script>
+</body>
+</html>
