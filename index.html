@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Just One Question 👀</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="enter-screen" class="screen active">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+      <div class="hero">
+        <div class="eyebrow">⚠️ VERY SERIOUS WEBSITE ⚠️</div>
+        <h1>Ready for one<br><span>important</span> question?</h1>
+        <p>There is absolutely nothing suspicious going on here. 😇</p>
+        <button id="enterBtn" class="primary-btn">ENTER <span>→</span></button>
+      </div>
+    </section>
+
+    <section id="choice-screen" class="screen">
+      <div class="choice-wrap">
+        <div class="section-kicker">CHOOSE WISELY</div>
+        <h2>Be honest… <span>👀</span></h2>
+        <p class="sub">Your choice may have consequences. Probably.</p>
+
+        <div class="cards">
+          <button class="choice-card like" data-video="video1" aria-label="Do you like me">
+            <div class="card-image">
+              <img src="assets/image1.jpg" alt="Do you like me">
+              <div class="image-shine"></div>
+            </div>
+            <div class="card-copy">
+              <strong>Do you like me ❤️</strong>
+              <span>Click if you're brave</span>
+            </div>
+          </button>
+
+          <button class="choice-card hate" data-video="video2" aria-label="I hate you">
+            <div class="card-image">
+              <img src="assets/image2.jpg" alt="I hate you">
+              <div class="image-shine"></div>
+            </div>
+            <div class="card-copy">
+              <strong>I hate you 😈</strong>
+              <span>Choose chaos</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="video-screen" class="screen video-screen">
+      <div class="video-shell">
+        <video id="prankVideo" controls playsinline preload="metadata"></video>
+        <div id="videoCaption" class="video-caption"></div>
+        <div id="videoFallback" class="video-fallback">
+          <div>
+            <div class="fallback-icon">🎬</div>
+            <h3>Video file not found</h3>
+            <p>Check the assets folder and make sure the video files are present.</p>
+            <button class="secondary-btn" id="backBtn">← Back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="finish-screen" class="screen">
+      <div class="finish-card">
+        <div class="confetti">🎉</div>
+        <div class="eyebrow">PRANK COMPLETE</div>
+        <h2>HAHA, GOT YOU! 😂</h2>
+        <p id="finishMessage">You actually clicked it. Respect. 🫡</p>
+        <button class="primary-btn" id="againBtn">AGAIN <span>↻</span></button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
