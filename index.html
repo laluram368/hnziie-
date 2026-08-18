@@ -75,7 +75,7 @@ function show(name){Object.values(screens).forEach(x=>x.classList.remove("active
 document.getElementById("enterBtn").onclick=()=>show("choices");
 document.querySelectorAll(".choice-card").forEach(card=>card.onclick=async()=>{
  kind=card.dataset.kind; const like=kind==="like";
- player.pause(); player.src=like?"video1.mp4":"assets/video2.mp4"; player.load(); player.volume=1;
+ player.pause(); player.src=like?"video1.mp4":"video2.mp4"; player.load(); player.volume=1;
  caption.textContent=like?"I'm so happy eehheheh 😭❤️":"🥀🥀"; fallback.classList.remove("show"); show("video");
  try{await player.play()}catch(e){}
 });
